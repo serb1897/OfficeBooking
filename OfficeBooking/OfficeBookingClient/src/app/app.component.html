@@ -1,0 +1,115 @@
+﻿<div class="content">
+    <div class="filter-block">
+        <div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Offices</mat-label>
+                    <mat-select [value]="officeId" (selectionChange)="officeId = $event.value; GetRooms()">
+                        <mat-option *ngFor="let office of offices()" [value]="office.id">
+                            {{ office.name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Rooms</mat-label>
+                    <mat-select [value]="roomId" (selectionChange)="roomId = $event.value; onRoomChange($event.value)">
+                        <mat-option *ngFor="let room of rooms()" [value]="room.id">
+                            {{ room.name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Employees</mat-label>
+                    <mat-select [value]="employeeId" (selectionChange)="employeeId = $event.value">
+                        <mat-option *ngFor="let employee of employees()" [value]="employee.id">
+                            {{ employee.name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Participants</mat-label>
+                    <input matInput
+                           type="number"
+                           [value]="participantsCount"
+                           (change)="participantsCount = +$event.target.value"
+                           min="1">
+                </mat-form-field>
+            </div>
+            <div>
+                <button mat-raised-button [disabled]="!officeId || !roomId || !employeeId" (click)="onCreateBooking()">
+                    Book
+                </button>
+            </div>
+        </div>
+        <div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Selected date</mat-label>
+                    <input matInput
+                           [matDatepicker]="picker"
+                           [formControl]="dateControl">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </div>
+            <!-- Time From -->
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Time from</mat-label>
+                    <mat-select [value]="timeFromHour" (selectionChange)="timeFromHour = $event.value">
+                        <mat-option *ngFor="let h of hours" [value]="h">{{ h }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Min</mat-label>
+                    <mat-select [value]="timeFromMin" (selectionChange)="timeFromMin = $event.value">
+                        <mat-option *ngFor="let m of minutes" [value]="m">{{ m }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <!-- Time To -->
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Time to</mat-label>
+                    <mat-select [value]="timeToHour" (selectionChange)="timeToHour = $event.value">
+                        <mat-option *ngFor="let h of hours" [value]="h">{{ h }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div>
+                <mat-form-field appearance="outline">
+                    <mat-label>Min</mat-label>
+                    <mat-select [value]="timeToMin" (selectionChange)="timeToMin = $event.value">
+                        <mat-option *ngFor="let m of minutes" [value]="m">{{ m }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <div class="cards-row">
+        <mat-card *ngFor="let reserve of reserver()">
+            <mat-card-content>
+                <p><strong>Room:</strong> {{ reserve.roomName }}</p>
+                <p><strong>Employee:</strong> {{ reserve.employeeName }}</p>
+                <p><strong>Start:</strong> {{ reserve.startTime | date:'dd.MM.yyyy HH:mm' }}</p>
+                <p><strong>End:</strong> {{ reserve.endTime | date:'dd.MM.yyyy HH:mm' }}</p>
+                <button mat-stroked-button color="warn" (click)="CancelBooking(reserve.id)">
+                    Cancel
+                </button>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <p *ngIf="reserver().length === 0" class="no-booking">No bookings found</p>
+</div>
+
+<snack-bar [model]="snackBarModel()"></snack-bar>

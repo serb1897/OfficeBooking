@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../OfficeBooking.Tests/OfficeBooking.Tests.csproj" Id="3456e71d-6249-45fb-a81a-105eba805d7c" />
+  <Project Path="OfficeBooking.csproj" />
+</Solution>

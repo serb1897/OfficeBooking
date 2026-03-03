@@ -1,0 +1,64 @@
+﻿.content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.filter-block {
+    display: flex;
+}
+    .filter-block > div {
+        width: 50%;
+        margin: 20px;
+        border: 1px solid #999999;
+        padding: 20px;
+        box-shadow: 2px 3px 4px rgba(0,0,0,0.2);
+    }
+
+mat-form-field {
+    width: 100%;
+}
+
+button {
+    width: 100%;
+    background-color: gold !important;
+    color: black;
+}
+
+.no-booking {
+    font-size: 28px;
+    font-family: emoji;
+    text-align: center;
+    margin: 75px;
+    color: orange;
+    font-weight: 600;
+}
+
+
+.cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 2%;
+}
+
+mat-card {
+    width: 30%;
+    margin: 1%;
+}
+
+@media (max-width: 800px){
+    .filter-block {
+        display: block;
+    }
+
+        .filter-block > div {
+            width: 90%;
+        }
+
+    .cards-row {
+        display: block;
+    }
+
+    mat-card {
+        width: 98%;
+    }
+}

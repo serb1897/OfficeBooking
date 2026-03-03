@@ -1,0 +1,8 @@
+@if (showSnackBar())
+{
+    <div id="snack-bar-2"
+         class="snack-bar"
+         [ngClass]="{'snack-bar-success': !model()?.isError, 'snack-bar-error': model()?.isError, 'no-snack-bar-offset': model()?.noOffset}">
+        {{model()?.message}}
+    </div>
+}
